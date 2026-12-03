@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Report - Smart Attendance Predictor</title>
+  <style>
+    :root {
+      --primary: #3730a3;
+      --accent: #0284c7;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --bg-soft: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.65;
+    }
+    .toolbar {
+      max-width: 900px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .print-btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page {
+      max-width: 900px;
+      margin: 0 auto 24px;
+      background: #ffffff;
+      padding: 52px 58px;
+      border-radius: 8px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+    }
+    .cover {
+      text-align: center;
+      padding: 40px 10px 24px;
+      border-bottom: 3px solid var(--primary);
+      margin-bottom: 32px;
+    }
+    .cover-tag {
+      display: inline-block;
+      background: #e0e7ff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .cover h1 {
+      font-size: 2.35rem;
+      color: var(--primary);
+      margin: 18px 0 8px;
+    }
+    .cover h2 {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+    h2.sec-title {
+      color: var(--primary);
+      border-left: 4px solid var(--primary);
+      padding-left: 12px;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+    h3 {
+      color: var(--ink);
+      margin-top: 18px;
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 0.93rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: left;
+    }
+    th {
+      background: #eef2ff;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: var(--bg-soft); }
+    .formula-box {
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    .arch-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      margin: 16px 0;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+      font-size: 0.88rem;
+    }
+    ul, ol { padding-left: 22px; }
+    li { margin-bottom: 6px; }
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .page { box-shadow: none; margin: 0; padding: 22px 30px; max-width: 100%; }
+      .page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>Smart Attendance Predictor</strong> — Formal Project Report</span>
+    <button class="print-btn" onclick="window.print()">Print / Save as PDF</button>
+  </div>
+
+  <div class="page">
+    <section class="cover">
+      <span class="cover-tag">1st Year B.Tech CSE • Python Programming Project</span>
+      <h1>Smart Attendance Predictor</h1>
+      <h2>A Zero-Dependency Web &amp; SQLite Analytics System for Maintaining the 75% Attendance Criterion</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>S.No.</th>
+            <th>Student Name</th>
+            <th>Enrollment Number</th>
+            <th>Assigned Module</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Paras</strong></td><td><code>S26CSEU2330</code></td><td>Prediction Engine &amp; Simulator (<code>predictor.py</code>)</td></tr>
+          <tr><td>2</td><td><strong>Ankita</strong></td><td><code>S26CSEU2339</code></td><td>SQLite Database &amp; Seeding (<code>database.py</code>)</td></tr>
+          <tr><td>3</td><td><strong>Sriyansh</strong></td><td><code>S26CSEU2403</code></td><td>Python HTTP Server &amp; REST API (<code>server.py</code>, <code>app.py</code>)</td></tr>
+          <tr><td>4</td><td><strong>Riddhish</strong></td><td><code>S26CSEU2354</code></td><td>Interactive Dashboard UI (<code>static/</code>)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <h2 class="sec-title">1. Abstract</h2>
+    <p>
+      In undergraduate engineering programs, maintaining a minimum attendance threshold (commonly 75%) across all enrolled subjects is mandatory for appearing in semester examinations. Students frequently struggle to track subject-wise percentages and estimate how many upcoming lectures they may safely miss or must attend consecutively to recover from a shortage.
+      The <strong>Smart Attendance Predictor</strong> solves this problem using a clean, modular Python application built entirely with the Python Standard Library (<code>http.server</code>, <code>sqlite3</code>, <code>json</code>, <code>csv</code>, <code>math</code>) paired with a responsive HTML/CSS/JavaScript dashboard. Because it requires zero third-party packages, it runs reliably on any laboratory or personal computer with a single command (<code>python app.py</code>).
+    </p>
+
+    <h2 class="sec-title">2. Problem Statement &amp; Objectives</h2>
+    <h3>2.1 Problem Statement</h3>
+    <p>
+      Manual attendance tracking in spreadsheets or notebooks does not provide real-time shortage alerts, safe-skip counts, or future scenario forecasting across multiple subjects simultaneously.
+    </p>
+    <h3>2.2 Key Objectives</h3>
+    <ul>
+      <li>Provide an intuitive, visually appealing dashboard to monitor overall and subject-wise attendance.</li>
+      <li>Compute exact <strong>Safe Bunks Available</strong> when above target and <strong>Consecutive Classes Required</strong> when below target.</li>
+      <li>Offer a live <strong>"What-If" Predictor Simulator</strong> to preview the impact of attending or missing upcoming classes.</li>
+      <li>Persist all records and historical logs reliably using an embedded SQLite database with Undo and CSV Export support.</li>
+    </ul>
+
+    <h2 class="sec-title">3. System Architecture &amp; Technology Stack</h2>
+    <div class="arch-box">
+      <svg viewBox="0 0 760 155" width="100%" height="145" aria-label="System Architecture Diagram">
+        <rect x="15" y="30" width="160" height="90" rx="10" fill="#eef2ff" stroke="#3730a3" stroke-width="2"/>
+        <text x="95" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#3730a3">Browser UI</text>
+        <text x="95" y="86" text-anchor="middle" font-size="11" fill="#475569">HTML / CSS / JS</text>
+        <text x="95" y="103" text-anchor="middle" font-size="10" fill="#64748b">(Riddhish)</text>
+
+        <line x1="175" y1="75" x2="225" y2="75" stroke="#0284c7" stroke-width="2.5"/>
+        <polygon points="225,75 215,70 215,80" fill="#0284c7"/>
+
+        <rect x="225" y="30" width="165" height="90" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+        <text x="307" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#0369a1">HTTP Server</text>
+        <text x="307" y="86" text-anchor="middle" font-size="11" fill="#475569">REST API &amp; CSV</text>
+        <text x="307" y="103" text-anchor="middle" font-size="10" fill="#64748b">(Sriyansh)</text>
+
+        <line x1="390" y1="55" x2="450" y2="42" stroke="#10b981" stroke-width="2.5"/>
+        <line x1="390" y1="95" x2="450" y2="108" stroke="#f59e0b" stroke-width="2.5"/>
+
+        <rect x="450" y="10" width="290" height="58" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+        <text x="595" y="35" text-anchor="middle" font-size="13" font-weight="bold" fill="#047857">Prediction Engine (predictor.py)</text>
+        <text x="595" y="53" text-anchor="middle" font-size="11" fill="#475569">Bunk / Recovery Formulas &amp; Simulator (Paras)</text>
+
+        <rect x="450" y="82" width="290" height="58" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+        <text x="595" y="107" text-anchor="middle" font-size="13" font-weight="bold" fill="#b45309">SQLite Database (database.py)</text>
+        <text x="595" y="125" text-anchor="middle" font-size="11" fill="#475569">Subjects, Target Settings &amp; Undo Logs (Ankita)</text>
+      </svg>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Layer</th><th>Technology Used</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Language</td><td>Python 3.8+ (Standard Library)</td><td>Backend server, prediction logic, database access, tests</td></tr>
+        <tr><td>Web Server</td><td><code>http.server.ThreadingHTTPServer</code></td><td>Serves frontend files &amp; JSON/CSV REST endpoints</td></tr>
+        <tr><td>Database</td><td><code>sqlite3</code> (<code>attendance.db</code>)</td><td>Persistent storage for subjects, settings, and activity logs</td></tr>
+        <tr><td>Frontend</td><td>HTML5, CSS3, Vanilla JavaScript</td><td>Responsive dashboard, SVG gauge, live simulator, dark/light theme</td></tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h2 class="sec-title">4. Mathematical Formulation (<code>predictor.py</code>)</h2>
+    <p>Let <strong>A</strong> = Attended classes, <strong>T</strong> = Total classes conducted, and <strong>R</strong> = Target percentage (default <code>75%</code>).</p>
+    <div class="formula-box">
+      Current Percentage: P = (A / T) * 100  (if T &gt; 0 else 0.0)
+    </div>
+    <h3>Case 1: Student meets or exceeds target (P &ge; R)</h3>
+    <p>Maximum upcoming classes <em>k</em> that can be skipped while ensuring <code>A / (T + k) &ge; R / 100</code>:</p>
+    <div class="formula-box">
+      k = floor( (100 * A - R * T) / R )
+    </div>
+    <h3>Case 2: Student is below target (P &lt; R)</h3>
+    <p>Minimum consecutive classes <em>m</em> that must be attended so <code>(A + m) / (T + m) &ge; R / 100</code>:</p>
+    <div class="formula-box">
+      m = ceil( (R * T - 100 * A) / (100 - R) )
+    </div>
+    <h3>Risk Classification</h3>
+    <ul>
+      <li><strong>SAFE (Safe Zone):</strong> <code>P &ge; R + 5%</code> (e.g., &ge; 80%)</li>
+      <li><strong>BORDERLINE:</strong> <code>R &le; P &lt; R + 5%</code> (e.g., 75% to 79.99%)</li>
+      <li><strong>SHORTAGE (Shortage Risk):</strong> <code>P &lt; R</code> (e.g., &lt; 75%)</li>
+    </ul>
+
+    <h2 class="sec-title">5. Database Design &amp; REST API Endpoints</h2>
+    <h3>5.1 SQLite Tables (<code>database.py</code>)</h3>
+    <ul>
+      <li><code>subjects (id, code, name, attended, total, created_at)</code> — stores each course's attendance counters.</li>
+      <li><code>attendance_logs (id, subject_id, subject_name, action, prev_attended, prev_total, new_attended, new_total, timestamp)</code> — records every Present/Absent/Edit action for auditing and Undo.</li>
+      <li><code>settings (key, value)</code> — stores configurable <code>target_percentage</code>.</li>
+    </ul>
+
+    <h3>5.2 API Routes (<code>server.py</code>)</h3>
+    <table>
+      <thead>
+        <tr><th>Method &amp; Endpoint</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>GET /api/dashboard</code></td><td>Returns overall summary, enriched subject predictions, target %, and logs</td></tr>
+        <tr><td><code>POST /api/subjects</code></td><td>Creates a new subject in SQLite</td></tr>
+        <tr><td><code>POST /api/subjects/&lt;id&gt;/mark</code></td><td>Marks a class as Present or Absent (+1)</td></tr>
+        <tr><td><code>PUT /api/subjects/&lt;id&gt;</code> &amp; <code>DELETE</code></td><td>Edits or removes an existing subject</td></tr>
+        <tr><td><code>POST /api/simulate</code></td><td>Runs the "What-If" future attendance projection</td></tr>
+        <tr><td><code>POST /api/undo</code> &amp; <code>POST /api/reset</code></td><td>Reverts the last change or restores 6 demo B.Tech CSE subjects</td></tr>
+        <tr><td><code>GET /api/export/csv</code></td><td>Downloads a full attendance report as <code>attendance_report.csv</code></td></tr>
+      </tbody>
+    </table>
+
+    <h2 class="sec-title">6. Testing &amp; Verification</h2>
+    <p>
+      An automated test suite (<code>tests/test_predictor.py</code>) using Python's built-in <code>unittest</code> framework verifies boundary math (75% edge case, 0 classes, bunk &amp; recovery calculations, What-If simulator) and live HTTP API integration (CRUD, mark, undo, reset, CSV export, and static serving). All <strong>8 test cases passed</strong> cleanly.
+    </p>
+
+    <h2 class="sec-title">7. Conclusion &amp; Future Scope</h2>
+    <p>
+      The Smart Attendance Predictor delivers a practical, attractive, and reliable tool for 1st-year engineering students. Because of its clean 4-module architecture and zero-dependency design, it is easy to present, maintain, and extend. Future enhancements can include timetable integration, semester calendar holidays, email/SMS low-attendance alerts, and multi-student login profiles.
+    </p>
+  </div>
+</body>
+</html>

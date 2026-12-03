@@ -1,0 +1,3 @@
+# Zero external dependencies required!
+# This project uses Python 3.8+ Standard Library modules only:
+# http.server, sqlite3, json, csv, math, socket, threading, webbrowser, unittest

@@ -1,0 +1,16 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local SQLite database generated at runtime
+attendance.db
+*.db
+
+# Virtual environments & editors
+venv/
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

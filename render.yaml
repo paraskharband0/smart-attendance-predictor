@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: smart-attendance-predictor
+    runtime: python
+    plan: free
+    buildCommand: ""
+    startCommand: python app.py
