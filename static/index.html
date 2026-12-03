@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Attendance Predictor | B.Tech CSE Project</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 20V10" stroke-linecap="round"/>
+            <path d="M18 20V4" stroke-linecap="round"/>
+            <path d="M6 20v-4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Smart Attendance Predictor</h1>
+          <p class="subtitle">B.Tech CSE (1st Year) • Python &amp; SQLite Analytics</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="target-control" title="Required Minimum Attendance %">
+          <label for="targetInput">Target %</label>
+          <input id="targetInput" type="number" min="1" max="99" step="1" value="75" />
+          <button id="saveTargetBtn" class="btn btn-sm btn-secondary">Apply</button>
+        </div>
+
+        <button id="addSubjectBtn" class="btn btn-primary">+ Add Subject</button>
+        <button id="undoBtn" class="btn btn-secondary" title="Undo last action">Undo</button>
+        <button id="exportCsvBtn" class="btn btn-secondary" title="Download CSV Report">Export CSV</button>
+        <button id="resetBtn" class="btn btn-ghost" title="Restore 6 sample subjects">Reset Demo</button>
+        <button id="themeToggle" class="btn btn-icon" title="Toggle Dark/Light Theme" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero Analytics Row -->
+    <section class="hero-grid">
+      <!-- Overall Gauge Card -->
+      <article class="card overall-card">
+        <div class="card-header">
+          <h2>Overall Attendance</h2>
+          <span id="overallStatusBadge" class="badge badge-safe">Safe Zone</span>
+        </div>
+        <div class="overall-body">
+          <div class="ring-wrapper">
+            <svg class="ring-svg" viewBox="0 0 140 140">
+              <circle class="ring-bg" cx="70" cy="70" r="56"></circle>
+              <circle id="overallRingProgress" class="ring-fg" cx="70" cy="70" r="56"></circle>
+            </svg>
+            <div class="ring-center">
+              <span id="overallPercent" class="ring-value">0%</span>
+              <span id="overallFraction" class="ring-sub">0 / 0 classes</span>
+            </div>
+          </div>
+          <div class="overall-details">
+            <p id="overallRecommendation" class="recommendation-text">Loading prediction...</p>
+            <div class="health-pills">
+              <div class="health-pill safe">
+                <span class="dot"></span>
+                <strong id="safeCount">0</strong> Safe
+              </div>
+              <div class="health-pill borderline">
+                <span class="dot"></span>
+                <strong id="borderlineCount">0</strong> Borderline
+              </div>
+              <div class="health-pill shortage">
+                <span class="dot"></span>
+                <strong id="shortageCount">0</strong> Shortage
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Subject Comparison Chart Card -->
+      <article class="card chart-card">
+        <div class="card-header">
+          <h2>Subject Comparison</h2>
+          <span class="muted-label" id="chartTargetLabel">Threshold: 75%</span>
+        </div>
+        <div id="comparisonChart" class="comparison-chart">
+          <!-- Rendered by script.js -->
+        </div>
+      </article>
+
+      <!-- What-If Simulator Card -->
+      <article class="card simulator-card">
+        <div class="card-header">
+          <h2>"What-If" Predictor</h2>
+          <span class="badge badge-info">Live Simulator</span>
+        </div>
+        <div class="sim-controls">
+          <div class="form-group">
+            <label for="simSubjectSelect">Select Subject</label>
+            <select id="simSubjectSelect"></select>
+          </div>
+          <div class="sim-sliders">
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>Attend next classes</span>
+                <strong id="simAttendVal">3</strong>
+              </div>
+              <input id="simAttendInput" type="range" min="0" max="20" value="3" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>Skip (bunk) classes</span>
+                <strong id="simMissVal">1</strong>
+              </div>
+              <input id="simMissInput" type="range" min="0" max="20" value="1" />
+            </div>
+          </div>
+          <div id="simResultBox" class="sim-result">
+            <div class="sim-metrics">
+              <div>
+                <span class="sim-caption">Projected %</span>
+                <strong id="simProjectedPct" class="sim-big">--%</strong>
+              </div>
+              <div>
+                <span class="sim-caption">Change</span>
+                <strong id="simDelta" class="sim-delta">--</strong>
+              </div>
+              <div>
+                <span class="sim-caption">New Status</span>
+                <span id="simStatusBadge" class="badge">--</span>
+              </div>
+            </div>
+            <p id="simAdvice" class="sim-advice">Adjust sliders to preview future attendance.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Subject Cards Section -->
+    <section class="section-block">
+      <div class="section-heading">
+        <div>
+          <h2>Subject-Wise Attendance &amp; Bunk Predictions</h2>
+          <p class="muted-label">Click <strong>+ Present</strong> or <strong>+ Absent</strong> during demo to watch predictions update live.</p>
+        </div>
+        <div class="filter-tabs" role="tablist">
+          <button class="filter-tab active" data-filter="ALL">All</button>
+          <button class="filter-tab" data-filter="SHORTAGE">Shortage Risk</button>
+          <button class="filter-tab" data-filter="BORDERLINE">Borderline</button>
+          <button class="filter-tab" data-filter="SAFE">Safe Zone</button>
+        </div>
+      </div>
+
+      <div id="subjectsGrid" class="subjects-grid">
+        <!-- Subject cards rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Recent Activity & Team Credits -->
+    <section class="bottom-grid">
+      <article class="card">
+        <div class="card-header">
+          <h2>Recent Attendance Activity</h2>
+          <span class="muted-label">Stored in SQLite</span>
+        </div>
+        <ul id="activityList" class="activity-list"></ul>
+      </article>
+
+      <article class="card team-card">
+        <div class="card-header">
+          <h2>Project Team (1st Year B.Tech CSE)</h2>
+          <span class="badge badge-info">4 Members</span>
+        </div>
+        <div class="team-grid">
+          <div class="member-item">
+            <strong>Paras</strong>
+            <span>Enrollment: S26CSEU2330</span>
+            <small>Module: Prediction Engine (predictor.py)</small>
+          </div>
+          <div class="member-item">
+            <strong>Ankita</strong>
+            <span>Enrollment: S26CSEU2339</span>
+            <small>Module: SQLite Database (database.py)</small>
+          </div>
+          <div class="member-item">
+            <strong>Sriyansh</strong>
+            <span>Enrollment: S26CSEU2403</span>
+            <small>Module: HTTP Server &amp; API (server.py)</small>
+          </div>
+          <div class="member-item">
+            <strong>Riddhish</strong>
+            <span>Enrollment: S26CSEU2354</span>
+            <small>Module: Dashboard UI (static/)</small>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Add / Edit Subject Modal -->
+  <div id="subjectModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add New Subject</h3>
+        <button id="closeModalBtn" class="btn-close" aria-label="Close">&times;</button>
+      </div>
+      <form id="subjectForm">
+        <input type="hidden" id="editSubjectId" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="subjectCode">Subject Code</label>
+            <input id="subjectCode" type="text" placeholder="e.g., CSE101" maxlength="16" required />
+          </div>
+          <div class="form-group">
+            <label for="subjectName">Subject Name</label>
+            <input id="subjectName" type="text" placeholder="e.g., Python Programming" maxlength="80" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="subjectAttended">Classes Attended</label>
+            <input id="subjectAttended" type="number" min="0" value="0" required />
+          </div>
+          <div class="form-group">
+            <label for="subjectTotal">Total Classes Conducted</label>
+            <input id="subjectTotal" type="number" min="0" value="0" required />
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Subject</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
